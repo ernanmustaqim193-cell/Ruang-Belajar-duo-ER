@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Belajar Duo ER - Media Pembelajaran Interaktif IPAS Kelas 4</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            yellow: '#FFD166',
+                            green: '#06D6A0',
+                            blue: '#118AB2',
+                            red: '#EF476F',
+                            purple: '#8338EC',
+                            orange: '#FB5607',
+                            bg: '#F4F7FE'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Fredoka', 'Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'cursive']
+                    },
+                    boxShadow: {
+                        'cartoon': '4px 4px 0px 0px #000000',
+                        'cartoon-sm': '2px 2px 0px 0px #000000',
+                        'cartoon-lg': '6px 6px 0px 0px #000000',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Fredoka & Nunito for friendly elementary look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Canvas Confetti for rewards -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #F4F7FE;
+            background-image: radial-gradient(#118AB2 0.75px, transparent 0.75px), radial-gradient(#118AB2 0.75px, #F4F7FE 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+
+        h1, h2, h3, h4, .font-fredoka {
+            font-family: 'Fredoka', cursive;
+        }
+
+        .btn-cartoon {
+            transition: all 0.1s ease;
+            border: 3px solid #000;
+        }
+        .btn-cartoon:hover {
+            transform: translate(-2px, -2px);
+        }
+        .btn-cartoon:active {
+            transform: translate(2px, 2px);
+            box-shadow: none !important;
+        }
+
+        .card-cartoon {
+            border: 3px solid #000;
+            box-shadow: 5px 5px 0px 0px #000000;
+        }
+
+        .bounce-gentle {
+            animation: bounceGentle 2s infinite ease-in-out;
+        }
+        @keyframes bounceGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #118AB2;
+            border-radius: 10px;
+            border: 2px solid #000;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                background: white !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between">
+
+    <!-- TOP NAVBAR & IDENTITAS PEMBELAJARAN -->
+    <header class="bg-white border-b-4 border-black sticky top-0 z-40 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Logo & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-brand-yellow rounded-2xl border-2 border-black shadow-cartoon-sm flex items-center justify-center text-2xl bounce-gentle">
+                    🌟
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-slate-900 leading-tight font-fredoka">Ruang Belajar Duo ER</h1>
+                    <p class="text-xs font-semibold text-brand-blue flex items-center gap-1">
+                        <span>🏫 IPAS Kelas 4 / Fase B</span> • 
+                        <span id="nav-teacher-tag" class="text-slate-600 font-medium">Guru: Ernan & Ernawati</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Topic Selector Dropdown in Nav -->
+            <div class="flex items-center gap-2">
+                <div class="bg-yellow-100 border-2 border-black rounded-xl p-1 text-xs font-bold flex items-center gap-1">
+                    <span class="hidden sm:inline pl-2 text-slate-700">📖 Pilihan Materi:</span>
+                    <select id="global-topic-select" onchange="changeTopic(this.value)" class="bg-white border-2 border-black rounded-lg px-2 py-1 text-xs font-bold text-slate-900 focus:outline-none cursor-pointer">
+                        <option value="1">1. Perubahan Energi di Sekitar Kita</option>
+                        <option value="2">2. Fotosintesis, Proses Penting di Bumi</option>
+                        <option value="3">3. Apa Itu Gaya?</option>
+                        <option value="4">4. Berbagai Bentuk Gaya di Sekitar Kita</option>
+                        <option value="5">5. Manfaat Gaya Dalam Kehidupan</option>
+                        <option value="6">6. Musim dan Iklim di Indonesia</option>
+                        <option value="7">7. Efek Rumah Kaca</option>
+                        <option value="8">8. Gas Karbon di Sekitarku</option>
+                    </select>
+                </div>
+
+                <!-- User Profile badge -->
+                <div id="student-badge" class="hidden md:flex items-center gap-2 bg-brand-green/20 px-3 py-1.5 rounded-xl border-2 border-black text-xs font-bold">
+                    <span class="text-lg">🧒</span>
+                    <div>
+                        <span class="block text-[10px] text-slate-500 uppercase">Siswa:</span>
+                        <span id="student-name-display" class="text-slate-900 truncate max-w-[100px]">Siswa</span>
+                    </div>
+                </div>
+
+                <!-- Mode Guru Toggle Button -->
+                <button onclick="toggleTeacherModal()" class="btn-cartoon bg-purple-200 hover:bg-purple-300 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-cartoon-sm">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span class="hidden lg:inline">Mode Guru</span>
+                </button>
+
+                <!-- Share Link Button -->
+                <button onclick="shareWebsiteLink()" class="btn-cartoon bg-brand-yellow hover:bg-yellow-300 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-cartoon-sm">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span class="hidden lg:inline">Bagikan</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Bar Indicator -->
+        <div class="w-full bg-slate-200 h-2.5 border-t border-b border-black">
+            <div id="learning-progress-bar" class="bg-brand-green h-full transition-all duration-300" style="width: 14%;"></div>
+        </div>
+    </header>
+
+    <!-- MAIN APP CONTENT AREA -->
+    <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow">
+
+        <!-- STUDENT NAME INPUT MODAL (Triggers if not logged) -->
+        <div id="student-name-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl border-4 border-black p-6 md:p-8 max-w-md w-full shadow-cartoon-lg text-center relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-yellow rounded-full border-4 border-black"></div>
+                <div class="text-5xl mb-4 bounce-gentle">👋🏻</div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2 font-fredoka">Selamat Datang Sahabat Cilik!</h2>
+                <p class="text-sm text-slate-600 mb-6">Tuliskan namamu di bawah untuk memulai petualangan seru IPAS bersama Duo ER!</p>
+                
+                <form onsubmit="saveStudentName(event)" class="space-y-4">
+                    <input type="text" id="input-student-name" required placeholder="Ketik Namamu di sini..." 
+                           class="w-full px-4 py-3 rounded-2xl border-3 border-black text-center font-bold text-lg focus:outline-none focus:ring-4 focus:ring-brand-blue/30 shadow-cartoon-sm">
+                    
+                    <button type="submit" class="w-full btn-cartoon bg-brand-green hover:bg-emerald-400 py-3 rounded-2xl text-lg font-bold text-slate-900 shadow-cartoon">
+                        Mulai Petualangan! 🚀
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ALUR PEMBELAJARAN STEPPER NAVIGATION -->
+        <nav class="mb-8 no-print">
+            <div class="flex items-center justify-between overflow-x-auto pb-4 gap-2 no-scrollbar">
+                
+                <button onclick="switchStep(1)" id="step-btn-1" class="step-nav-btn flex-1 min-w-[110px] btn-cartoon bg-brand-yellow px-3 py-2.5 rounded-2xl flex flex-col items-center gap-1 shadow-cartoon-sm">
+                    <span class="text-xs font-black uppercase text-slate-700">Tahap 1</span>
+                    <span class="text-sm font-bold flex items-center gap-1">🔎 Eksplorasi</span>
+                </button>
+
+                <button onclick="switchStep(2)" id="step-btn-2" class="step-nav-btn flex-1 min-w-[110px] btn-cartoon bg-white px-3 py-2.5 rounded-2xl flex flex-col items-center gap-1 shadow-cartoon-sm">
+                    <span class="text-xs font-black uppercase text-slate-400">Tahap 2</span>
+                    <span class="text-sm font-bold flex items-center gap-1">📚 Materi</span>
+                </button>
+
+                <button onclick="switchStep(3)" id="step-btn-3" class="step-nav-btn flex-1 min-w-[110px] btn-cartoon bg-white px-3 py-2.5 rounded-2xl flex flex-col items-center gap-1 shadow-cartoon-sm">
+                    <span class="text-xs font-black uppercase text-slate-400">Tahap 3</span>
+                    <span class="text-sm font-bold flex items-center gap-1">🎬 Video</span>
+                </button>
+
+                <button onclick="switchStep(4)" id="step-btn-4" class="step-nav-btn flex-1 min-w-[110px] btn-cartoon bg-white px-3 py-2.5 rounded-2xl flex flex-col items-center gap-1 shadow-cartoon-sm">
+                    <span class="text-xs font-black uppercase text-slate-400">Tahap 4</span>
+                    <span class="text-sm font-bold flex items-center gap-1">🧪 Praktik</span>
+                </button>
+
+                <button onclick="switchStep(5)" id="step-btn-5" class="step-nav-btn flex-1 min-w-[110px] btn-cartoon bg-white px-3 py-2.5 rounded-2xl flex flex-col items-center gap-1 shadow-cartoon-sm">
+                    <span class="text-xs font-black uppercase text-slate-400">Tahap 5</span>
+                    <span class="text-sm font-bold flex items-center gap-1">🎯 Kuis</span>
+                </button>
+
+                <button onclick="switchStep(6)" id="step-btn-6" class="step-nav-btn flex-1 min-w-[110px] btn-cartoon bg-white px-3 py-2.5 rounded-2xl flex flex-col items-center gap-1 shadow-cartoon-sm">
+                    <span class="text-xs font-black uppercase text-slate-400">Tahap 6</span>
+                    <span class="text-sm font-bold flex items-center gap-1">💭 Refleksi</span>
+                </button>
+
+                <button onclick="switchStep(7)" id="step-btn-7" class="step-nav-btn flex-1 min-w-[110px] btn-cartoon bg-white px-3 py-2.5 rounded-2xl flex flex-col items-center gap-1 shadow-cartoon-sm">
+                    <span class="text-xs font-black uppercase text-slate-400">Tahap 7</span>
+                    <span class="text-sm font-bold flex items-center gap-1">🏆 Hasil</span>
+                </button>
+
+            </div>
+        </nav>
+
+        <!-- Dynamic Content Sections -->
+        
+        <!-- STEP 1: EKSPLORASI (Exploration & Apersepsi) -->
+        <section id="step-1" class="step-content">
+            <div class="card-cartoon bg-white rounded-3xl p-6 md:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 border-b-2 border-slate-200 pb-4">
+                    <div>
+                        <span class="bg-brand-yellow text-slate-900 font-black px-3 py-1 rounded-full text-xs uppercase border-2 border-black">Langkah 1 Dari 7</span>
+                        <h2 id="expl-heading" class="text-2xl md:text-3xl font-bold text-slate-900 mt-1 font-fredoka">🔎 Eksplorasi Awal</h2>
+                    </div>
+                    <div class="bg-brand-blue/10 border-2 border-brand-blue text-brand-blue font-bold px-4 py-2 rounded-2xl text-xs flex items-center gap-2">
+                        <i data-lucide="target" class="w-4 h-4"></i>
+                        <span>Apersepsi IPAS Kelas 4</span>
+                    </div>
+                </div>
+
+                <!-- Banner Identitas Pembelajaran Guru & Tujuan -->
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <div class="card-cartoon bg-orange-100 p-4 rounded-2xl md:col-span-1 border-2">
+                        <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2 mb-2 font-fredoka">
+                            <i data-lucide="user-check" class="w-4 h-4 text-brand-orange"></i> Tim Guru Pengajar
+                        </h4>
+                        <p id="teacher-names-card" class="text-sm font-bold text-brand-orange">ERNAN DAN ERNAWATI</p>
+                        <p class="text-xs text-slate-600 mt-1">Mata Pelajaran: <b>IPAS (Fase B / Kelas 4)</b></p>
+                    </div>
+
+                    <div class="card-cartoon bg-blue-100 p-4 rounded-2xl md:col-span-2 border-2">
+                        <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2 mb-2 font-fredoka">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-brand-blue"></i> Tujuan Pembelajaran Topic Ini:
+                        </h4>
+                        <div id="learning-objective-card" class="text-sm font-medium text-slate-700 leading-relaxed">
+                            <!-- Populated dynamically based on chosen topic -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Ice Breaker Question -->
+                <div class="bg-yellow-50 rounded-2xl border-3 border-black p-6 mb-6 shadow-cartoon-sm">
+                    <h3 id="expl-question-title" class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2 font-fredoka">
+                        <span>💡</span> Pertanyaan Pemantik Aktivitas Eksplorasi
+                    </h3>
+                    <p id="expl-question-text" class="text-sm text-slate-700 mb-4"></p>
+                    
+                    <div id="expl-options-container" class="grid sm:grid-cols-2 gap-4">
+                        <!-- Dynamic Options -->
+                    </div>
+
+                    <div id="expl-feedback" class="hidden mt-4 p-4 rounded-xl border-2 border-black font-bold text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2: MATERI PEMBELAJARAN (Interactive Theory with TTS/Audio) -->
+        <section id="step-2" class="step-content hidden">
+            <div class="card-cartoon bg-white rounded-3xl p-6 md:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 border-b-2 border-slate-200 pb-4">
+                    <div>
+                        <span class="bg-brand-blue text-white font-black px-3 py-1 rounded-full text-xs uppercase border-2 border-black">Langkah 2 Dari 7</span>
+                        <h2 id="materi-header-title" class="text-2xl md:text-3xl font-bold text-slate-900 mt-1 font-fredoka">📚 Materi Pembelajaran</h2>
+                    </div>
+                    <button onclick="speakCurrentMaterial()" class="btn-cartoon bg-brand-yellow hover:bg-yellow-300 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        <span>Bacakan Suara (TTS)</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Teacher Material Container -->
+                <div id="materi-dynamic-content" class="grid md:grid-cols-2 gap-4">
+                    <!-- Cards generated dynamically per topic -->
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: VIDEO PEMBELAJARAN -->
+        <section id="step-3" class="step-content hidden">
+            <div class="card-cartoon bg-white rounded-3xl p-6 md:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 border-b-2 border-slate-200 pb-4">
+                    <div>
+                        <span class="bg-brand-purple text-white font-black px-3 py-1 rounded-full text-xs uppercase border-2 border-black">Langkah 3 Dari 7</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1 font-fredoka">🎬 Video Interaktif Pembelajaran</h2>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2">
+                        <div class="relative aspect-video rounded-3xl border-4 border-black overflow-hidden shadow-cartoon bg-black">
+                            <iframe id="video-frame" class="w-full h-full" src="https://www.youtube.com/embed/g6v9l5Xf-_g" title="Video Pembelajaran IPAS" allowfullscreen></iframe>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2 italic">*Simak video animasi menarik ini untuk memperdalam pemahamanmu tentang topik ini!</p>
+                    </div>
+
+                    <div class="bg-purple-50 rounded-3xl border-3 border-black p-5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-3 flex items-center gap-2 font-fredoka">
+                                <i data-lucide="help-circle" class="text-brand-purple"></i> Mini Cek Pemahaman
+                            </h3>
+                            <p id="video-quiz-prompt" class="text-xs text-slate-600 mb-4">Pertanyaan seputar isi materi video:</p>
+
+                            <div id="video-quiz-box" class="space-y-2">
+                                <!-- Dynamic Mini Options -->
+                            </div>
+                        </div>
+
+                        <div id="video-quiz-feedback" class="mt-4 hidden p-3 rounded-xl border-2 border-black text-xs font-bold"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4: PRAKTIK & LAB SIMULASI INTERAKTIF + LKPD DIGITAL -->
+        <section id="step-4" class="step-content hidden">
+            <div class="space-y-6">
+                <!-- Mini Virtual Lab Simulation -->
+                <div class="card-cartoon bg-white rounded-3xl p-6 md:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4 border-b-2 border-slate-200 pb-4">
+                        <div>
+                            <span class="bg-brand-orange text-white font-black px-3 py-1 rounded-full text-xs uppercase border-2 border-black">Langkah 4 Dari 7</span>
+                            <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1 font-fredoka">🧪 Praktik Virtual Lab Interaktif</h2>
+                        </div>
+                        <span class="text-xs font-bold bg-amber-100 border-2 border-black px-3 py-1 rounded-xl">Simulasi Praktik Digital</span>
+                    </div>
+
+                    <p class="text-sm text-slate-600 mb-6">Gunakan tombol simulasi di bawah ini untuk mencoba eksperimen langsung sesuai topik!</p>
+
+                    <!-- Dynamic Lab Canvas Switcher -->
+                    <div id="lab-container-dynamic" class="bg-slate-900 rounded-3xl border-4 border-black p-6 text-white shadow-cartoon">
+                        <!-- Rendered by JS per Topic -->
+                    </div>
+                </div>
+
+                <!-- LKPD Digital (Lembar Kerja Peserta Didik) -->
+                <div class="card-cartoon bg-white rounded-3xl p-6 md:p-8">
+                    <div class="flex items-center justify-between mb-4 border-b-2 border-slate-200 pb-3">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 font-fredoka">
+                            📝 LKPD Digital: Laporan Pengamatan Mandiri
+                        </h3>
+                        <span class="text-xs font-bold bg-brand-green/20 border-2 border-black px-3 py-1 rounded-xl text-brand-green">Tugas Mandiri Siswa</span>
+                    </div>
+
+                    <form onsubmit="saveLKPD(event)" class="space-y-4">
+                        <div id="lkpd-questions-dynamic">
+                            <!-- Dynamic Questions per Topic -->
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <button type="submit" class="btn-cartoon bg-brand-green hover:bg-emerald-400 px-6 py-3 rounded-2xl text-sm font-bold text-slate-900 shadow-cartoon-sm flex items-center gap-2">
+                                <i data-lucide="save" class="w-4 h-4"></i> Simpan LKPD
+                            </button>
+                            <span id="lkpd-save-status" class="text-xs font-bold text-emerald-600 hidden">✓ LKPD Topik Ini Berhasil Disimpan!</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 5: KUIS INTERAKTIF & EVALUASI OTOMATIS -->
+        <section id="step-5" class="step-content hidden">
+            <div class="card-cartoon bg-white rounded-3xl p-6 md:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 border-b-2 border-slate-200 pb-4">
+                    <div>
+                        <span class="bg-brand-red text-white font-black px-3 py-1 rounded-full text-xs uppercase border-2 border-black">Langkah 5 Dari 7</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1 font-fredoka">🎯 Kuis Evaluasi Pemahaman IPAS</h2>
+                    </div>
+                    <div class="flex items-center gap-2 bg-yellow-100 border-2 border-black px-4 py-2 rounded-2xl text-xs font-bold">
+                        <span>🏆 Total Evaluasi Otomatis</span>
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Quiz Questions will be dynamically rendered here per Topic -->
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button id="submit-quiz-btn" onclick="evaluateQuiz()" class="btn-cartoon bg-brand-red hover:bg-rose-500 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-cartoon flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i> Submit Jawaban & Hitung Skor
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 6: REFLEKSI SISWA -->
+        <section id="step-6" class="step-content hidden">
+            <div class="card-cartoon bg-white rounded-3xl p-6 md:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 border-b-2 border-slate-200 pb-4">
+                    <div>
+                        <span class="bg-brand-purple text-white font-black px-3 py-1 rounded-full text-xs uppercase border-2 border-black">Langkah 6 Dari 7</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1 font-fredoka">💭 Refleksi Belajar Siswa</h2>
+                    </div>
+                </div>
+
+                <form onsubmit="saveReflection(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-3"> Bagaimanakah perasaanmu setelah mempelajari topik hari ini?</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-lg">
+                            <button type="button" onclick="selectMood('😁 Sangat Senang')" class="mood-btn btn-cartoon bg-emerald-100 hover:bg-emerald-200 p-4 rounded-2xl text-center border-2">
+                                <span class="text-4xl block mb-1">😁</span>
+                                <span class="text-xs font-bold text-slate-800">Sangat Senang</span>
+                            </button>
+                            <button type="button" onclick="selectMood('🙂 Senang')" class="mood-btn btn-cartoon bg-blue-100 hover:bg-blue-200 p-4 rounded-2xl text-center border-2">
+                                <span class="text-4xl block mb-1">🙂</span>
+                                <span class="text-xs font-bold text-slate-800">Senang</span>
+                            </button>
+                            <button type="button" onclick="selectMood('😐 Paham Sedikit')" class="mood-btn btn-cartoon bg-yellow-100 hover:bg-yellow-200 p-4 rounded-2xl text-center border-2">
+                                <span class="text-4xl block mb-1">😐</span>
+                                <span class="text-xs font-bold text-slate-800">Paham Sedikit</span>
+                            </button>
+                            <button type="button" onclick="selectMood('😕 Masih Bingung')" class="mood-btn btn-cartoon bg-rose-100 hover:bg-rose-200 p-4 rounded-2xl text-center border-2">
+                                <span class="text-4xl block mb-1">😕</span>
+                                <span class="text-xs font-bold text-slate-800">Masih Bingung</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-2"> Bagian materi atau simulasi mana yang paling kamu sukai?</label>
+                        <textarea id="reflection-favorite" rows="2" required placeholder="Tuliskan pengalaman favoritmu di sini..." class="w-full p-4 rounded-2xl border-2 border-black text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-2"> Hal baru apa yang paling berkesan bagimu hari ini?</label>
+                        <textarea id="reflection-learned" rows="2" required placeholder="Tuliskan hal baru yang kamu pelajari..." class="w-full p-4 rounded-2xl border-2 border-black text-sm"></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <button type="submit" class="btn-cartoon bg-brand-purple hover:bg-purple-600 text-white px-8 py-3 rounded-2xl text-sm font-bold shadow-cartoon-sm flex items-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i> Simpan Refleksi
+                        </button>
+                        <span id="reflection-status" class="text-xs font-bold text-purple-700 hidden">✓ Refleksi Tersimpan! Silakan Lanjut ke Hasil Sertifikat.</span>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- STEP 7: SERTIFIKAT & HASIL BELAJAR -->
+        <section id="step-7" class="step-content hidden">
+            <div class="space-y-6">
+                <!-- Score & Evaluation Summary Card -->
+                <div class="card-cartoon bg-white rounded-3xl p-6 md:p-8 no-print">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 border-b-2 border-slate-200 pb-4">
+                        <div>
+                            <span class="bg-brand-green text-slate-900 font-black px-3 py-1 rounded-full text-xs uppercase border-2 border-black">Langkah Akhir</span>
+                            <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1 font-fredoka">🏆 Hasil Belajar & Rapor Digital</h2>
+                        </div>
+                        <button onclick="window.print()" class="btn-cartoon bg-brand-yellow hover:bg-yellow-300 px-5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 shadow-cartoon-sm">
+                            <i data-lucide="printer" class="w-4 h-4"></i> Cetak Sertifikat (PDF)
+                        </button>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-emerald-50 rounded-3xl border-3 border-black p-6 text-center">
+                            <span class="text-xs font-bold uppercase text-slate-500">Skor Kuis Topik Ini</span>
+                            <div id="final-score-display" class="text-6xl font-black text-brand-green my-2 font-fredoka">0</div>
+                            <span id="score-predicate-badge" class="inline-block bg-brand-green text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full border border-black">Belum Mengikuti Kuis</span>
+                        </div>
+
+                        <div class="bg-blue-50 rounded-3xl border-3 border-black p-6 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold uppercase text-slate-500">Status Tugas Topik Ini</span>
+                                <div class="mt-3 space-y-2 text-xs font-bold">
+                                    <div class="flex items-center justify-between">
+                                        <span>LKPD Digital:</span>
+                                        <span id="status-lkpd-badge" class="text-rose-600">❌ Belum diisi</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span>Refleksi Siswa:</span>
+                                        <span id="status-reflection-badge" class="text-rose-600">❌ Belum diisi</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-4">*Lengkapi Kuis, LKPD, dan Refleksi agar Sertifikat terisi sempurna!</p>
+                        </div>
+
+                        <div class="bg-purple-50 rounded-3xl border-3 border-black p-6">
+                            <span class="text-xs font-bold uppercase text-slate-500">Pesan Apresiasi Guru</span>
+                            <p id="teacher-note-display" class="text-xs text-slate-700 italic mt-2 leading-relaxed">
+                                "Hebat! Kamu telah menyelesaikan petualangan belajar bersama Pak Ernan & Bu Ernawati. Tingkatkan terus semangat belajarmu!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIGITAL CERTIFICATE PRINTABLE AREA -->
+                <div class="card-cartoon bg-white rounded-3xl p-8 border-8 border-brand-yellow relative overflow-hidden bg-gradient-to-b from-amber-50 to-white">
+                    <!-- Certificate Decorative Corners -->
+                    <div class="absolute top-3 left-3 text-3xl">⭐</div>
+                    <div class="absolute top-3 right-3 text-3xl">⭐</div>
+                    <div class="absolute bottom-3 left-3 text-3xl">🎨</div>
+                    <div class="absolute bottom-3 right-3 text-3xl">🚀</div>
+
+                    <div class="text-center space-y-4 max-w-3xl mx-auto py-6">
+                        <div class="inline-block bg-brand-yellow border-2 border-black px-4 py-1 rounded-full text-xs font-black uppercase shadow-cartoon-sm">
+                            SERTIFIKAT PENGHARGAAN BELAJAR
+                        </div>
+
+                        <h2 class="text-3xl md:text-5xl font-black text-slate-900 tracking-wide font-fredoka">
+                            RUANG BELAJAR DUO ER
+                        </h2>
+                        
+                        <p class="text-xs md:text-sm text-slate-600 uppercase font-bold tracking-widest">
+                            Diberikan Kepada Siswa Hebat:
+                        </p>
+
+                        <div id="cert-student-name" class="text-3xl md:text-4xl font-extrabold text-brand-blue border-b-4 border-dashed border-black inline-block px-8 py-2 font-fredoka">
+                            [ Nama Siswa ]
+                        </div>
+
+                        <p class="text-xs md:text-sm text-slate-700 max-w-xl mx-auto leading-relaxed">
+                            Atas keberhasilan menyelesaikan alur pembelajaran interaktif IPAS (Fase B / Kelas 4) Topik: <br>
+                            <b id="cert-topic-name" class="text-brand-purple text-base">"Perubahan Energi Di Sekitar Kita"</b>
+                        </p>
+
+                        <div class="inline-flex items-center gap-3 bg-white border-3 border-black px-6 py-2 rounded-2xl shadow-cartoon-sm">
+                            <span class="text-xs font-bold text-slate-600">Nilai Akhir Kuis:</span>
+                            <span id="cert-score-value" class="text-2xl font-black text-brand-red font-fredoka">100</span>
+                        </div>
+
+                        <!-- Signatures & Date -->
+                        <div class="pt-8 grid grid-cols-2 gap-8 text-center text-xs border-t-2 border-slate-300 mt-8">
+                            <div>
+                                <p class="text-slate-500">Tanggal Selesai:</p>
+                                <p id="cert-date" class="font-bold text-slate-800">9 November 2026</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500">Guru Pengajar IPAS:</p>
+                                <p id="cert-teacher-names" class="font-black text-slate-900 mt-1">ERNAN DAN ERNAWATI</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREVIOUS / NEXT NAVIGATION BUTTONS -->
+        <div class="mt-8 flex items-center justify-between gap-4 no-print">
+            <button id="btn-prev-step" onclick="prevStep()" class="btn-cartoon bg-white hover:bg-slate-100 text-slate-800 px-6 py-3 rounded-2xl text-sm font-bold shadow-cartoon-sm flex items-center gap-2">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Sebelumnya
+            </button>
+
+            <span id="step-indicator-text" class="text-xs font-bold text-slate-600 bg-white/80 px-4 py-2 rounded-xl border border-black shadow-cartoon-sm">
+                Tahap 1 dari 7
+            </span>
+
+            <button id="btn-next-step" onclick="nextStep()" class="btn-cartoon bg-brand-green hover:bg-emerald-400 text-slate-900 px-6 py-3 rounded-2xl text-sm font-bold shadow-cartoon flex items-center gap-2">
+                Selanjutnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t-4 border-black py-4 mt-8 text-center text-xs text-slate-600 font-bold no-print">
+        <p>© 2026 Ruang Belajar Duo ER (Ernan & Ernawati) • IPAS Kelas 4 Sekolah Dasar</p>
+    </footer>
+
+    <!-- TEACHER DASHBOARD MODAL -->
+    <div id="teacher-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-4 border-black p-6 md:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-cartoon-lg">
+            <div class="flex items-center justify-between border-b-2 border-slate-200 pb-4 mb-4">
+                <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2 font-fredoka">
+                    <i data-lucide="settings" class="text-brand-purple"></i> Dashboard Pengelolaan Guru
+                </h3>
+                <button onclick="toggleTeacherModal()" class="btn-cartoon bg-rose-200 hover:bg-rose-300 p-2 rounded-xl text-xs font-bold">
+                    ✕ Tutup
+                </button>
+            </div>
+
+            <form onsubmit="saveTeacherSettings(event)" class="space-y-4 text-xs font-bold">
+                <div>
+                    <label class="block text-slate-700 mb-1">Nama Tim Guru Pengajar:</label>
+                    <input type="text" id="edit-teacher-name" value="ERNAN DAN ERNAWATI" class="w-full p-3 rounded-xl border-2 border-black">
+                </div>
+
+                <div>
+                    <label class="block text-slate-700 mb-1">Mata Pelajaran & Kelas:</label>
+                    <input type="text" id="edit-subject" value="IPAS / Kelas 4 (Fase B)" class="w-full p-3 rounded-xl border-2 border-black">
+                </div>
+
+                <div>
+                    <label class="block text-slate-700 mb-1">Link Video Youtube (Embed):</label>
+                    <input type="text" id="edit-video-url" value="https://www.youtube.com/embed/g6v9l5Xf-_g" class="w-full p-3 rounded-xl border-2 border-black">
+                </div>
+
+                <div class="pt-4 border-t-2 border-slate-200 flex items-center justify-between">
+                    <button type="button" onclick="resetAllData()" class="btn-cartoon bg-rose-500 hover:bg-rose-600 text-white px-4 py-2.5 rounded-xl text-xs">
+                        Reset Data Siswa
+                    </button>
+                    
+                    <button type="submit" class="btn-cartoon bg-brand-green hover:bg-emerald-400 text-slate-900 px-6 py-2.5 rounded-xl text-xs font-bold">
+                        Simpan Perubahan Guru
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST NOTIFICATION (Pengganti alert() / confirm()) -->
+    <div id="custom-toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-white border-4 border-black rounded-2xl p-4 shadow-cartoon-lg transition-all duration-300">
+        <div class="flex items-start gap-3">
+            <span id="toast-icon" class="text-2xl">🔗</span>
+            <div class="flex-1">
+                <h4 id="toast-title" class="font-bold text-slate-900 text-sm font-fredoka">Tautan Berhasil Disalin!</h4>
+                <p id="toast-message" class="text-xs text-slate-700 mt-1 break-all"></p>
+            </div>
+            <button onclick="hideToast()" class="text-slate-500 hover:text-black font-bold text-xs">✕</button>
+        </div>
+    </div>
+
+    <!-- AUDIO SYNTHESIS & FULL SCRIPT LOGIC -->
+    <script>
+        const STORAGE_KEY = "DUO_ER_LEARNING_APP_V2";
+
+        let currentStep = 1;
+        let currentTopicId = "1";
+        let selectedMood = "";
+
+        // App Data Container
+        let appData = {
+            teacherName: "ERNAN DAN ERNAWATI",
+            subject: "IPAS / Kelas 4 (Fase B)",
+            studentName: "",
+            scores: {},
+            lkpdData: {},
+            reflections: {}
+        };
+
+        // 8 FULL IPAS TOPICS CONTENT DATABASE
+        const TOPICS_DATA = {
+            "1": {
+                title: "1. Perubahan Energi di Sekitar Kita",
+                explTitle: "🔎 Eksplorasi Awal: Mengapa Benda Bergerak?",
+                explPrompt: "Pernahkah kamu menyalakan kipas angin di rumah saat cuaca panas? Mengapa kipas angin bisa berputar setelah dicolokkan ke stopkontak listrik?",
+                explOptions: [
+                    { text: "🔌 Karena Energi Listrik Berubah!", desc: "Listrik mengalir dan diubah mesin kipas menjadi energi gerak.", correct: true },
+                    { text: "🪄 Karena Sihir Magic", desc: "Kipas bergerak sendiri tanpa bantuan energi listrik.", correct: false }
+                ],
+                explFeedbackTrue: "🎉 TEPAT Sekali! Energi listrik dialirkan lalu diubah oleh dinamo menjadi Energi Gerak.",
+                explFeedbackFalse: "❌ Kurang tepat! Di alam tidak ada sihir. Kipas butuh energi listrik yang diubah jadi energi gerak.",
+                objective: "1. Peserta didik dapat mengidentifikasi bentuk-bentuk energi di sekitar.<br>2. Peserta didik dapat menjelaskan proses perubahan bentuk energi (listrik, gerak, panas, bunyi).",
+                videoUrl: "https://www.youtube.com/embed/g6v9l5Xf-_g",
+                materials: [
+                    { icon: "⚡", title: "Listrik ➡️ Panas", desc: "Terjadi pada setrika listrik, rice cooker, oven, dan dispenser.", color: "bg-amber-100 border-amber-300" },
+                    { icon: "🌀", title: "Listrik ➡️ Gerak", desc: "Terjadi pada kipas angin, blender, mesin cuci, dan mixer.", color: "bg-blue-100 border-blue-300" },
+                    { icon: "💡", title: "Listrik ➡️ Cahaya & Bunyi", desc: "Terjadi pada televisi, komputer, lampu belajar, dan HP.", color: "bg-emerald-100 border-emerald-300" },
+                    { icon: "🍎", title: "Kimia ➡️ Gerak", desc: "Makanan di dalam tubuh diubah menjadi energi untuk berlari & bergerak.", color: "bg-rose-100 border-rose-300" }
+                ],
+                videoPrompt: "Saat menyalakan Lampu Belajar, perubahan energi apa yang terjadi?",
+                videoOptions: [
+                    { text: "A. Listrik ➡️ Cahaya & Panas", correct: true },
+                    { text: "B. Kimia ➡️ Bunyi", correct: false },
+                    { text: "C. Gerak ➡️ Angin", correct: false }
+                ],
+                lkpdQuestions: [
+                    { id: "q1", label: "1. Tuliskan 2 contoh alat di rumah yang mengubah ENERGI LISTRIK menjadi PANAS:" },
+                    { id: "q2", label: "2. Apa perubahan energi yang terjadi saat kamu memetik gitar?" },
+                    { id: "q3", label: "3. Tuliskan pendapatmu mengapa kita harus menghemat energi listrik:" }
+                ],
+                quizzes: [
+                    { id: 1, question: "Saat ibu menyetrika pakaian, terjadi perubahan energi...", options: ["A. Listrik menjadi Panas", "B. Kimia menjadi Gerak", "C. Bunyi menjadi Cahaya", "D. Panas menjadi Angin"], correct: 0, exp: "Setrika mengubah energi listrik menjadi energi panas." },
+                    { id: 2, question: "Energi yang tersimpan di dalam makanan dan baterai adalah energi...", options: ["A. Listrik", "B. Kimia", "C. Bunyi", "D. Cahaya"], correct: 1, exp: "Makanan & baterai menyimpan energi kimia." },
+                    { id: 3, question: "Alat yang mengubah Energi Listrik menjadi GERAK adalah...", options: ["A. Lampu Bohlam", "B. Kipas Angin & Blender", "C. Radio", "D. Oven"], correct: 1, exp: "Kipas angin dan blender menggunakan motor listrik untuk berputar." },
+                    { id: 4, question: "Saat bertepuk tangan, energi gerak berubah menjadi energi...", options: ["A. Panas", "B. Bunyi", "C. Cahaya", "D. Magnet"], correct: 1, exp: "Tepukan tangan menghasilkan suara/bunyi." },
+                    { id: 5, question: "Panel surya mengubah energi cahaya matahari menjadi energi...", options: ["A. Kimia", "B. Listrik", "C. Bunyi", "D. Nuklir"], correct: 1, exp: "Panel surya mengubah cahaya matahari menjadi arus listrik." }
+                ]
+            },
+            "2": {
+                title: "2. Fotosintesis, Proses Penting di Bumi",
+                explTitle: "🌱 Eksplorasi: Bagaimana Tumbuhan Makan?",
+                explPrompt: "Apakah tumbuhan bergerak mencari makanan seperti hewan dan manusia?",
+                explOptions: [
+                    { text: "🍃 Tumbuhan Memasak Makanan Sendiri!", desc: "Melalui fotosintesis menggunakan sinar matahari, air, dan karbon dioksida.", correct: true },
+                    { text: "🚶 Tumbuhan Jalan-Jalan Beli Makan", desc: "Tumbuhan berburu makanan di tanah.", correct: false }
+                ],
+                explFeedbackTrue: "🎉 HEBAT! Tumbuhan bersifat autotrof, mampu memasak makanan sendiri lewat Fotosintesis.",
+                explFeedbackFalse: "❌ Kurang tepat! Tumbuhan tidak bergerak mencari makan, melainkan melakukan fotosintesis di daun.",
+                objective: "1. Memahami kebutuhan tumbuhan untuk fotosintesis (Cahaya, Air, CO2, Klorofil).<br>2. Menjelaskan hasil fotosintesis (Glukosa dan Oksigen) yang penting bagi kehidupan bumi.",
+                videoUrl: "https://www.youtube.com/embed/g6v9l5Xf-_g",
+                materials: [
+                    { icon: "☀️", title: "Sinar Matahari & Klorofil", desc: "Zat hijau daun (klorofil) menyerap energi cahaya matahari.", color: "bg-yellow-100 border-yellow-300" },
+                    { icon: "💧", title: "Air (H2O) Dari Tanah", desc: "Akar tumbuhan menyerap air dan mineral dari dalam tanah.", color: "bg-blue-100 border-blue-300" },
+                    { icon: "💨", title: "Gas Karbon Dioksida (CO2)", desc: "Daun menyerap CO2 dari udara sekitar melalui mulut daun (stomata).", color: "bg-gray-100 border-gray-300" },
+                    { icon: "🍎", title: "Hasil: Glukosa & Oksigen (O2)", desc: "Menghasilkan karbohidrat untuk tumbuhan & gas Oksigen segar bagi manusia.", color: "bg-emerald-100 border-emerald-300" }
+                ],
+                videoPrompt: "Gas apakah yang dihasilkan dari fotosintesis dan dihirup oleh manusia?",
+                videoOptions: [
+                    { text: "A. Oksigen (O2)", correct: true },
+                    { text: "B. Karbon Dioksida", correct: false },
+                    { text: "C. Nitrogen", correct: false }
+                ],
+                lkpdQuestions: [
+                    { id: "q1", label: "1. Tuliskan 4 bahan utama yang dibutuhkan tumbuhan untuk fotosintesis:" },
+                    { id: "q2", label: "2. Di manakah tempat terjadinya fotosintesis pada tumbuhan?" },
+                    { id: "q3", label: "3. Mengapa pohon sangat penting bagi manusia dan hewan di bumi?" }
+                ],
+                quizzes: [
+                    { id: 1, question: "Zat hijau daun yang berfungsi menyerap cahaya matahari disebut...", options: ["A. Stomata", "B. Klorofil", "C. Pembuluh kayu", "D. Akar"], correct: 1, exp: "Klorofil adalah pigmen hijau penangkap cahaya." },
+                    { id: 2, question: "Gas yang diserap tumbuhan dari udara saat fotosintesis adalah...", options: ["A. Oksigen", "B. Karbon Dioksida (CO2)", "C. Helium", "D. Uap Air"], correct: 1, exp: "Daun menyerap CO2 untuk bahan fotosintesis." },
+                    { id: 3, question: "Hasil akhir dari proses fotosintesis adalah...", options: ["A. Glukosa & Oksigen", "B. Air & Garam", "C. Bensin & Minyak", "D. Karbon dioksida"], correct: 0, exp: "Fotosintesis menghasilkan glukosa (makanan) dan oksigen." },
+                    { id: 4, question: "Bagian tumbuhan yang menyerap air dari dalam tanah adalah...", options: ["A. Batang", "B. Akar", "C. Bunga", "D. Buah"], correct: 1, exp: "Akar bertugas menyerap air & nutrisi dari tanah." },
+                    { id: 5, question: "Stomata pada daun berfungsi sebagai...", options: ["A. Tempat keluar masuknya gas", "B. Alat penyerap air", "C. Hiasan daun", "D. Cadangan makanan"], correct: 0, exp: "Stomata adalah pori-pori organ pertukaran gas." }
+                ]
+            },
+            "3": {
+                title: "3. Apa Itu Gaya?",
+                explTitle: "🔎 Eksplorasi: Mendorong & Menarik Benda",
+                explPrompt: "Apa yang terjadi saat kamu mendorong meja atau menarik pintu?",
+                explOptions: [
+                    { text: "💪 Memberikan GAYA pada Benda", desc: "Mendorong dan menarik adalah bentuk interaksi gaya.", correct: true },
+                    { text: "👻 Benda Bergerak Sendiri", desc: "Meja bergerak tanpa dorongan.", correct: false }
+                ],
+                explFeedbackTrue: "🎉 TEPAT! Tarikan dan dorongan yang diberikan pada suatu benda disebut GAYA.",
+                explFeedbackFalse: "❌ Kurang tepat. Benda bergerak karena menerima dorongan atau tarikan (Gaya).",
+                objective: "1. Memahami definisi gaya sebagai tarikan atau dorongan.<br>2. Mengidentifikasi pengaruh gaya terhadap bentuk, arah, dan kecepatan benda.",
+                videoUrl: "https://www.youtube.com/embed/g6v9l5Xf-_g",
+                materials: [
+                    { icon: "📦", title: "Pengaruh Gaya 1: Benda Diam Jadi Bergerak", desc: "Contoh: Mendorong meja diam atau menendang bola.", color: "bg-emerald-100 border-emerald-300" },
+                    { icon: "🛑", title: "Pengaruh Gaya 2: Benda Bergerak Jadi Diam", desc: "Contoh: Menangkap bola kasti atau menginjak rem sepeda.", color: "bg-rose-100 border-rose-300" },
+                    { icon: "🧱", title: "Pengaruh Gaya 3: Mengubah Bentuk Benda", desc: "Contoh: Menekan plastisin/playdough atau meremas kaleng.", color: "bg-purple-100 border-purple-300" },
+                    { icon: "⚽", title: "Pengaruh Gaya 4: Mengubah Arah Benda", desc: "Contoh: Memukul bola kasti yang memantul ke arah lain.", color: "bg-amber-100 border-amber-300" }
+                ],
+                videoPrompt: "Pengaruh gaya saat meremas botol plastik bekas adalah...",
+                videoOptions: [
+                    { text: "A. Mengubah Bentuk Benda", correct: true },
+                    { text: "B. Mengubah Warna Benda", correct: false },
+                    { text: "C. Mengubah Suhu", correct: false }
+                ],
+                lkpdQuestions: [
+                    { id: "q1", label: "1. Tuliskan pengertian Gaya dengan bahasamu sendiri:" },
+                    { id: "q2", label: "2. Tuliskan 3 aktivitas sehari-hari yang menggunakan gaya dorong:" },
+                    { id: "q3", label: "3. Apa yang terjadi pada plastisin ketika ditekan dengan tangan?" }
+                ],
+                quizzes: [
+                    { id: 1, question: "Tarikan atau dorongan yang diberikan pada benda dinamakan...", options: ["A. Gaya", "B. Daya", "C. Energi", "D. Usaha"], correct: 0, exp: "Gaya adalah tarikan atau dorongan." },
+                    { id: 2, question: "Saat kiper menangkap bola yang meluncur, gaya menyebabkan...", options: ["A. Benda bergerak jadi diam", "B. Benda bertambah besar", "C. Benda menjadi panas", "D. Benda berubah bentuk"], correct: 0, exp: "Menangkap bola menghentikan pergerakan benda." },
+                    { id: 3, question: "Kegiatan yang membutuhkan GAYA TARIK adalah...", options: ["A. Menendang bola", "B. Membuka laci meja", "C. Mendorong gerobak", "D. Mengetik keyboard"], correct: 1, exp: "Membuka laci dilakukan dengan menarik pegangan laci." },
+                    { id: 4, question: "Membuat gerabah dari tanah liat membuktikan bahwa gaya dapat...", options: ["A. Mengubah warna", "B. Mengubah bentuk benda", "C. Mempercepat waktu", "D. Menghilangkan berat"], correct: 1, exp: "Tekanan tangan mengubah bentuk tanah liat." },
+                    { id: 5, question: "Membelokkan stang sepeda saat berbelok membuktikan bahwa gaya...", options: ["A. Mengubah arah gerak benda", "B. Mengubah massa benda", "C. Membuat sepeda hilang", "D. Mengubah suhu"], correct: 0, exp: "Gaya stang mengubah arah sepeda." }
+                ]
+            },
+            "4": {
+                title: "4. Berbagai Bentuk Gaya di Sekitar Kita",
+                explTitle: "🔎 Eksplorasi: Jenis-Jenis Gaya",
+                explPrompt: "Mengapa buah apel yang jatuh dari pohon selalu jatuh ke bawah ke tanah?",
+                explOptions: [
+                    { text: "🍎 Ada Gaya Gravitasi Bumi!", desc: "Gravitasi menarik semua benda ke pusat bumi.", correct: true },
+                    { text: "🎈 Apel Ingin Jalan-Jalan", desc: "Apel melompat sendiri ke bawah.", correct: false }
+                ],
+                explFeedbackTrue: "🎉 BENAR! Gaya gravitasi bumi menarik benda-benda menuju ke bawah.",
+                explFeedbackFalse: "❌ Kurang tepat. Gaya gravitasi bumi lah yang menarik semua benda jatuh ke bawah.",
+                objective: "1. Mengenal ragam gaya (Gaya Otot, Gesek, Gravitasi, Magnet, Pegas, Listrik Static).<br>2. Menyebutkan contoh penerapan jenis gaya dalam kehidupan.",
+                videoUrl: "https://www.youtube.com/embed/g6v9l5Xf-_g",
+                materials: [
+                    { icon: "💪", title: "Gaya Otot", desc: "Gaya yang dihasilkan otot manusia/hewan (Contoh: Menarik gerobak).", color: "bg-orange-100 border-orange-300" },
+                    { icon: "🧲", title: "Gaya Magnet", desc: "Gaya tarik/tolak magnet pada benda logam feromagnetik.", color: "bg-rose-100 border-rose-300" },
+                    { icon: "🌍", title: "Gaya Gravitasi", desc: "Gaya tarik bumi yang membuat benda jatuh ke bawah.", color: "bg-blue-100 border-blue-300" },
+                    { icon: "🛑", title: "Gaya Gesek", desc: "Gaya hambatan antara dua permukaan yang saling bersentuhan.", color: "bg-emerald-100 border-emerald-300" }
+                ],
+                videoPrompt: "Gaya yang bekerja saat kamu melompat di atas kasur busa/trampolin adalah...",
+                videoOptions: [
+                    { text: "A. Gaya Pegas", correct: true },
+                    { text: "B. Gaya Magnet", correct: false },
+                    { text: "C. Gaya Kimia", correct: false }
+                ],
+                lkpdQuestions: [
+                    { id: "q1", label: "1. Tuliskan 4 jenis gaya yang pernah kamu temui:" },
+                    { id: "q2", label: "2. Mengapa jarum kompas selalu menunjuk ke arah utara dan selatan?" },
+                    { id: "q3", label: "3. Apa manfaat gaya gesek pada alas sepatu sekolahmu?" }
+                ],
+                quizzes: [
+                    { id: 1, question: "Gaya yang dihasilkan oleh karet ketapel yang diregangkan adalah...", options: ["A. Gaya Pegas", "B. Gaya Gravitasi", "C. Gaya Magnet", "D. Gaya Otot"], correct: 0, exp: "Karet elastis menghasilkan gaya pegas." },
+                    { id: 2, question: "Paku besi dapat menempel pada ujung obeng karena adanya...", options: ["A. Gaya Gravitasi", "B. Gaya Magnet", "C. Gaya Gesek", "D. Gaya Angin"], correct: 1, exp: "Magnet pada obeng menarik paku besi." },
+                    { id: 3, question: "Saat mengayuh sepeda, kaki kita menggunakan...", options: ["A. Gaya Otot", "B. Gaya Pegas", "C. Gaya Magnet", "D. Gaya Listrik"], correct: 0, exp: "Otot kaki mendorong pedal sepeda." },
+                    { id: 4, question: "Gaya gesek akan semakin BESAR jika permukaan benda...", options: ["A. Licin dan halus", "B. Kasar dan bergelombang", "C. Basah oleh oli", "D. Terbuat dari es"], correct: 1, exp: "Permukaan kasar memperbesar gaya gesek." },
+                    { id: 5, question: "Buah kelapa jatuh dari pohon ke tanah merupakan contoh...", options: ["A. Gaya Gravitasi", "B. Gaya Pegas", "C. Gaya Otot", "D. Gaya Magnet"], correct: 0, exp: "Ditarik oleh gravitasi bumi." }
+                ]
+            },
+            "5": {
+                title: "5. Manfaat Gaya dalam Kehidupan Sehari-hari",
+                explTitle: "🔎 Eksplorasi: Solusi Gaya",
+                explPrompt: "Mengapa ban mobil dan rem sepeda dibuat berulir/bergigi kasar?",
+                explOptions: [
+                    { text: "🚙 Untuk Memperbesar Gaya Gesek Agar Tidak Licin!", desc: "Membuat kendaraan aman dan tidak slip saat direm.", correct: true },
+                    { text: "🎨 Hanya Hiasan Biar Bagus", desc: "Tidak ada gunanya.", correct: false }
+                ],
+                explFeedbackTrue: "🎉 tepat! Ulir ban memperbesar gaya gesek agar ban mencengkeram jalan dengan kuat.",
+                explFeedbackFalse: "❌ Salah. Ulir ban dibuat untuk memperbesar gaya gesek demi keselamatan.",
+                objective: "1. Menganalisis manfaat gaya otot, magnet, gravitasi, dan gesek dalam kegiatan sehari-hari.<br>2. Menemukan cara memperbesar atau memperkecil gaya gesek.",
+                videoUrl: "https://www.youtube.com/embed/g6v9l5Xf-_g",
+                materials: [
+                    { icon: "🧭", title: "Manfaat Magnet", desc: "Digunakan pada kompas penunjuk arah, pintu kulkas, dan hiasan.", color: "bg-red-100 border-red-300" },
+                    { icon: "🚲", title: "Manfaat Gaya Gesek", desc: "Membuat kita bisa berjalan tanpa terpeleset dan membantu rem menghentikan kendaraan.", color: "bg-emerald-100 border-emerald-300" },
+                    { icon: "🏹", title: "Manfaat Gaya Pegas", desc: "Digunakan pada kasur busa (springbed), ketapel, busur panah, dan pulpen.", color: "bg-yellow-100 border-yellow-300" },
+                    { icon: "🏋️", title: "Manfaat Gaya Otot", desc: "Memindahkan barang, mengayuh sepeda, membawa tas sekolah.", color: "bg-blue-100 border-blue-300" }
+                ],
+                videoPrompt: "Pemberian minyak pelumas/oli pada rantai sepeda bertujuan untuk...",
+                videoOptions: [
+                    { text: "A. Memperkecil Gaya Gesek", correct: true },
+                    { text: "B. Memperbesar Gaya Gesek", correct: false },
+                    { text: "C. Menghilangkan Rantai", correct: false }
+                ],
+                lkpdQuestions: [
+                    { id: "q1", label: "1. Tuliskan 3 manfaat gaya magnet di rumahmu:" },
+                    { id: "q2", label: "2. Bagaimana cara mengurangi gaya gesek pada roda lemari yang berat?" },
+                    { id: "q3", label: "3. Apa yang terjadi jika permukaan jalan sangat licin basah minyak?" }
+                ],
+                quizzes: [
+                    { id: 1, question: "Memberikan oli pelumas pada engsel pintu bertujuan untuk...", options: ["A. Memperkecil gaya gesek", "B. Memperbesar gaya gesek", "C. Menambah berat pintu", "D. Memperkuat magnet"], correct: 0, exp: "Oli melicinkan permukaan sehingga gesekan berkurang." },
+                    { id: 2, question: "Alat navigasi penunjuk arah angin/utara menggunakan gaya...", options: ["A. Magnet", "B. Pegas", "C. Gravitasi", "D. Otot"], correct: 0, exp: "Jarum kompas memanfaatkan magnet bumi." },
+                    { id: 3, question: "Pintu kulkas dapat menutup rapat karena terdapat...", options: ["A. Magnet pada karet pintu", "B. Lem super", "C. Karet pegas", "D. Beban gravitasi"], correct: 0, exp: "Magnet pada pintu kulkas menarik badan kulkas." },
+                    { id: 4, question: "Sepatu sepak bola memiliki pul/paku di bawah alasnya untuk...", options: ["A. Memperbesar gaya gesek agar tak terpeleset", "B. Merusak rumput", "C. Memperkecil gaya gesek", "D. Menambah gaya pegas"], correct: 0, exp: "Pul sepatu memperkuat cengkeraman rumput." },
+                    { id: 5, question: "Dua kutub magnet yang SENAMA/SEJENIS jika didekatkan akan...", options: ["A. Tolak-menolak", "B. Tarik-menarik", "C. Menempel erat", "D. Meleleh"], correct: 0, exp: "Kutub sejenis (U-U / S-S) saling menolak." }
+                ]
+            },
+            "6": {
+                title: "6. Musim dan Iklim di Indonesia",
+                explTitle: "🔎 Eksplorasi: Hujan & Kemarau",
+                explPrompt: "Mengapa di Indonesia secara umum hanya ada 2 musim (Musim Hujan & Kemarau)?",
+                explOptions: [
+                    { text: "☀️ Karena Indonesia Beriklim Tropis di Khatulistiwa", desc: "Mendapat sinar matahari sepanjang tahun.", correct: true },
+                    { text: "❄️ Indonesia Punya Musim Salju Tebal", desc: "Salah, Indonesia terletak di daerah khatulistiwa.", correct: false }
+                ],
+                explFeedbackTrue: "🎉 TEPAT! Indonesia berada di garis khatulistiwa beriklim tropis dengan 2 musim.",
+                explFeedbackFalse: "❌ Kurang tepat. Indonesia beriklim tropis sehingga tidak memiliki 4 musim seperti Eropa.",
+                objective: "1. Membedakan pengertian Cuaca dan Iklim.<br>2. Menjelaskan 2 musim di Indonesia (Kemarau & Hujan) serta dampaknya bagi kehidupan.",
+                videoUrl: "https://www.youtube.com/embed/g6v9l5Xf-_g",
+                materials: [
+                    { icon: "☀️", title: "Musim Kemarau", desc: "Terjadi saat angin monsun timur berhembus. Udara terasa panas & curah hujan rendah.", color: "bg-amber-100 border-amber-300" },
+                    { icon: "🌧️", title: "Musim Hujan", desc: "Terjadi saat angin monsun barat membawa uap air melimpah dari Samudra Hindia.", color: "bg-blue-100 border-blue-300" },
+                    { icon: "🌾", title: "Dampak Bagi Petani", desc: "Petani menyesuaikan jadwal menanam padi saat musim hujan tiba.", color: "bg-emerald-100 border-emerald-300" },
+                    { icon: "🌡️", title: "Cuaca vs Iklim", desc: "Cuaca = kondisi harian singkat; Iklim = rata-rata cuaca jangka panjang wilayah luas.", color: "bg-purple-100 border-purple-300" }
+                ],
+                videoPrompt: "Kondisi udara di tempat tertentu dalam jangka waktu singkat disebut...",
+                videoOptions: [
+                    { text: "A. Cuaca", correct: true },
+                    { text: "B. Iklim", correct: false },
+                    { text: "C. Musim", correct: false }
+                ],
+                lkpdQuestions: [
+                    { id: "q1", label: "1. Tuliskan 2 musim utama yang ada di negara Indonesia:" },
+                    { id: "q2", label: "2. Jelaskan perbedaan antara Cuaca dan Iklim!" },
+                    { id: "q3", label: "3. Persiapan apa yang kamu lakukan jika musim hujan tiba?" }
+                ],
+                quizzes: [
+                    { id: 1, question: "Indonesia memiliki iklim...", options: ["A. Tropis", "B. Subtropis", "C. Kutub/Dingin", "D. Sedang"], correct: 0, exp: "Terletak di khatulistiwa beriklim tropis." },
+                    { id: 2, question: "Dua musim yang terjadi di Indonesia adalah...", options: ["A. Musim Panas & Dingin", "B. Musim Hujan & Kemarau", "C. Musim Semi & Gugur", "D. Musim Salju & Barat"], correct: 1, exp: "Indonesia beriklim tropis 2 musim." },
+                    { id: 3, question: "Angin bertiup membawa banyak uap air dari Samudra Hindia menyebabkan musim...", options: ["A. Kemarau", "B. Hujan", "C. Angin Kencang", "D. Salju"], correct: 1, exp: "Angin monsun barat membawa uap air hujan." },
+                    { id: 4, question: "Bencana yang sering terjadi saat puncak musim hujan akibat membuang sampah sembarangan adalah...", options: ["A. Kekeringan", "B. Banjir", "C. Kebakaran hutan", "D. Gempa bumi"], correct: 1, exp: "Saluran tersumbat sampah menyebabkan banjir." },
+                    { id: 5, question: "Alat pengukur suhu udara dinamakan...", options: ["A. Barometer", "B. Termometer", "C. Anemometer", "D. Higrometer"], correct: 1, exp: "Termometer mengukur suhu." }
+                ]
+            },
+            "7": {
+                title: "7. Efek Rumah Kaca",
+                explTitle: "🔎 Eksplorasi: Mengapa Bumi Makin Panas?",
+                explPrompt: "Pernahkah kamu masuk ke dalam mobil yang terparkir di bawah terik matahari dengan jendela tertutup?",
+                explOptions: [
+                    { text: "🔥 Di Dalam Mobil Terasa Sangat Panas!", desc: "Panas terperangkap tidak bisa keluar, persis Efek Rumah Kaca bumi.", correct: true },
+                    { text: "❄️ Di Dalam Mobil Terasa Salju Dingin", desc: "Mobil tetap dingin tanpa AC.", correct: false }
+                ],
+                explFeedbackTrue: "🎉 TEPAT! Panas matahari terperangkap oleh kaca mobil, mirip Efek Rumah Kaca di atmosfer bumi.",
+                explFeedbackFalse: "❌ Kurang tepat. Mobil terparkir rapat akan memerangkap panas matahari.",
+                objective: "1. Memahami prinsip terjadinya Efek Rumah Kaca di atmosfer bumi.<br>2. Mengidentifikasi penyebab pemanasan global dan aksi menjaga bumi.",
+                videoUrl: "https://www.youtube.com/embed/g6v9l5Xf-_g",
+                materials: [
+                    { icon: "🌍", title: "Selimut Atmosfer Bumi", desc: "Gas-gas di atmosfer menahan panas matahari agar bumi tetap hangat.", color: "bg-blue-100 border-blue-300" },
+                    { icon: "🏭", title: "Polusi Berlebihan", desc: "Asap pabrik & kendaraan menambah gas rumah kaca secara berlebihan.", color: "bg-red-100 border-red-300" },
+                    { icon: "🌡️", title: "Pemanasan Global", desc: "Suhu bumi meningkat membakar es di kutub dan mengubah cuaca ekstrem.", color: "bg-amber-100 border-amber-300" },
+                    { icon: "🌳", title: "Aksi Menanam Pohon", desc: "Pohon menyerap CO2 berlebih untuk mengurangi efek rumah kaca.", color: "bg-emerald-100 border-emerald-300" }
+                ],
+                videoPrompt: "Gas utama yang menyebabkan meningkatnya efek rumah kaca adalah...",
+                videoOptions: [
+                    { text: "A. Karbon Dioksida (CO2)", correct: true },
+                    { text: "B. Oksigen", correct: false },
+                    { text: "C. Uap Air", correct: false }
+                ],
+                lkpdQuestions: [
+                    { id: "q1", label: "1. Jelaskan secara singkat apa itu Efek Rumah Kaca:" },
+                    { id: "q2", label: "2. Tuliskan 2 penyebab utama meningkatnya gas rumah kaca:" },
+                    { id: "q3", label: "3. Aksi nyata apa yang bisa kamu lakukan di sekolah untuk hemat energi?" }
+                ],
+                quizzes: [
+                    { id: 1, question: "Efek rumah kaca yang berlebihan menyebabkan terjadinya...", options: ["A. Pemanasan Global (Global Warming)", "B. Musim Salju", "C. Gempa bumi", "D. Tsunami"], correct: 0, exp: "Panas terperangkap menaikkan suhu global bumi." },
+                    { id: 2, question: "Gas yang paling banyak berperan dalam efek rumah kaca dari asap kendaraan adalah...", options: ["A. Oksigen", "B. Karbon Dioksida (CO2)", "C. Hydrogen", "D. Helium"], correct: 1, exp: "Asap pembakaran menghasilkan CO2." },
+                    { id: 3, question: "Upaya mengurangi dampak efek rumah kaca dengan menanam pohon dinamakan...", options: ["A. Reboisasi", "B. Erosi", "C. Irigasi", "D. Evaporasi"], correct: 0, exp: "Reboisasi adalah penghijauan kembali hutan/lahan." },
+                    { id: 4, question: "Dampak pemanasan global bagi wilayah kutub adalah...", options: ["A. Es di kutub mencair", "B. Es bertambah tebal", "C. Udara makin dingin", "D. Tidak ada dampak"], correct: 0, exp: "Suhu panas melelehkan lapisan es kutub." },
+                    { id: 5, question: "Menghemat listrik di rumah ikut membantu mencegah pemanasan global karena...", options: ["A. Mengurangi asap pembakaran pembangkit listrik", "B. Listrik bikin air habis", "C. Lampu bikin gelap", "D. Tidak ada hubungan"], correct: 0, exp: "Listrik diproduksi dengan membakar bahan bakar fosil." }
+                ]
+            },
+            "8": {
+                title: "8. Gas Karbon di Sekitarku",
+                explTitle: "🔎 Eksplorasi: Asap Kendaraan & Kebakaran",
+                explPrompt: "Dari manakah asal asap hitam yang keluar dari knalpot bus atau cerobong pabrik?",
+                explOptions: [
+                    { text: "💨 Hasil Pembakaran Bahan Bakar Membentuk Gas Karbon!", desc: "Mengandung Karbon Monoksida dan Karbon Dioksida.", correct: true },
+                    { text: "☁️ Asap Adalah Awan Putih Bersih", desc: "Asap knalpot sama dengan awan hujan.", correct: false }
+                ],
+                explFeedbackTrue: "🎉 BENAR! Pembakaran bensin, solar, dan kayu menghasilkan gas karbon.",
+                explFeedbackFalse: "❌ Kurang tepat. Asap knalpot berbahaya mengandung gas karbon hasil pembakaran.",
+                objective: "1. Mengenal sumber-sumber gas karbon (CO & CO2) di lingkungan sekitar.<br>2. Mengetahui bahaya gas karbon dan cara mengurangi polusi udara.",
+                videoUrl: "https://www.youtube.com/embed/g6v9l5Xf-_g",
+                materials: [
+                    { icon: "🚗", title: "Asap Kendaraan Bermotor", desc: "Penyumbang terbesar gas karbon monoksida (CO) di perkotaan.", color: "bg-red-100 border-red-300" },
+                    { icon: "🔥", title: "Pembakaran Sampah & Hutan", desc: "Asap pembakaran kayu & sampah plastik mencemari kualitas udara.", color: "bg-amber-100 border-amber-300" },
+                    { icon: "🫁", title: "Bahaya Bagi Kesehatan", desc: "Gas karbon berlebih dapat mengganggu pernapasan & menyebabkan batuk.", color: "bg-purple-100 border-purple-300" },
+                    { icon: "🚲", title: "Solusi Ramah Lingkungan", desc: "Naik sepeda, jalan kaki, dan naik transportasi umum.", color: "bg-emerald-100 border-emerald-300" }
+                ],
+                videoPrompt: "Cara terbaik mengurangi gas karbon di sekitar lingkungan kita adalah...",
+                videoOptions: [
+                    { text: "A. Menanam Pohon & Naik Sepeda", correct: true },
+                    { text: "B. Membakar Sampah Plastik", correct: false },
+                    { text: "C. Menebang Pohon", correct: false }
+                ],
+                lkpdQuestions: [
+                    { id: "q1", label: "1. Tuliskan 3 sumber penghasil gas karbon di sekitarmu:" },
+                    { id: "q2", label: "2. Mengapa kita tidak boleh membakar sampah di halaman rumah?" },
+                    { id: "q3", label: "3. Tuliskan ide ramah lingkungan untuk mengurangi asap kendaraan:" }
+                ],
+                quizzes: [
+                    { id: 1, question: "Gas tak berwarna & tak berbau hasil pembakaran tak sempurna yang sangat beracun adalah...", options: ["A. Karbon Monoksida (CO)", "B. Oksigen (O2)", "C. Nitrogen", "D. Air"], correct: 0, exp: "CO sangat beracun bagi pernapasan." },
+                    { id: 2, question: "Organ tubuh manusia yang paling pertama terganggu akibat asap gas karbon adalah...", options: ["A. Paru-paru & Pernapasan", "B. Tulang", "C. Gigi", "D. Rambut"], correct: 0, exp: "Asap dihirup masuk ke paru-paru." },
+                    { id: 3, question: "Solusi terbaik mengurangi gas karbon asap kendaraan saat jarak dekat adalah...", options: ["A. Naik sepeda / Jalan kaki", "B. Pakai mobil sendiri", "C. Pakai motor bensin", "D. Membakar ban"], correct: 0, exp: "Sepeda tidak menghasilkan gas buang karbon." },
+                    { id: 4, question: "Tumbuhan hijau membantu menyerap gas karbon melalui proses...", options: ["A. Fotosintesis", "B. Evaporasi", "C. Pengendapan", "D. Pembusukan"], correct: 0, exp: "Tumbuhan butuh CO2 untuk fotosintesis." },
+                    { id: 5, question: "Membuang sampah pada tempatnya daripada membakarnya bertujuan...", options: ["A. Mencegah polusi udara gas karbon", "B. Biar kelihatan rajin saja", "C. Memperbanyak sampah", "D. Tidak ada tujuan"], correct: 0, exp: "Membakar sampah menghasilkan asap karbon berbahaya." }
+                ]
+            }
+        };
+
+        // Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            loadState();
+
+            // Baca parameter ?topik= dari URL jika siswa membuka link yang dibagikan guru
+            const urlParams = new URLSearchParams(window.location.search);
+            const sharedTopic = urlParams.get('topik');
+            if (sharedTopic && TOPICS_DATA[sharedTopic]) {
+                currentTopicId = sharedTopic;
+            }
+
+            loadTopic(currentTopicId);
+        });
+
+        // Load persisted state
+        function loadState() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    appData = { ...appData, ...JSON.parse(saved) };
+                } catch(e) { console.error("Err load", e); }
+            }
+
+            if (!appData.studentName) {
+                document.getElementById('student-name-modal').classList.remove('hidden');
+            } else {
+                document.getElementById('student-name-modal').classList.add('hidden');
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            updateUI();
+        }
+
+        // Change Topic Handler
+        function changeTopic(topicId) {
+            currentTopicId = topicId;
+            loadTopic(topicId);
+        }
+
+        function loadTopic(topicId) {
+            const topic = TOPICS_DATA[topicId];
+            if (!topic) return;
+
+            // Update Header & Nav
+            document.getElementById('global-topic-select').value = topicId;
+            document.getElementById('expl-heading').innerText = topic.explTitle;
+            document.getElementById('expl-question-text').innerText = topic.explPrompt;
+            document.getElementById('learning-objective-card').innerHTML = topic.objective;
+            document.getElementById('materi-header-title').innerText = `📚 Materi: ${topic.title}`;
+            document.getElementById('video-frame').src = appData.videoUrl || topic.videoUrl;
+            document.getElementById('video-prompt') && (document.getElementById('video-prompt').innerText = topic.videoPrompt);
+            document.getElementById('cert-topic-name').innerText = `"${topic.title}"`;
+
+            // Exploration Options Render
+            const explCont = document.getElementById('expl-options-container');
+            explCont.innerHTML = topic.explOptions.map((opt, i) => `
+                <button onclick="checkExplorationAnswer(${opt.correct})" class="btn-cartoon ${opt.correct ? 'bg-emerald-200 hover:bg-emerald-300' : 'bg-rose-200 hover:bg-rose-300'} p-4 rounded-2xl text-left flex items-start gap-3">
+                    <span class="text-3xl">${opt.correct ? '💡' : '❓'}</span>
+                    <div>
+                        <span class="font-bold block text-slate-900 font-fredoka">${opt.text}</span>
+                        <span class="text-xs text-slate-600">${opt.desc}</span>
+                    </div>
+                </button>
+            `).join('');
+
+            document.getElementById('expl-feedback').classList.add('hidden');
+
+            // Render Materi
+            renderMateri(topic.materials);
+
+            // Render Video Mini Quiz
+            renderVideoQuiz(topic);
+
+            // Render Dynamic Practical Lab
+            renderDynamicLab(topicId);
+
+            // Render LKPD
+            renderLKPD(topic.lkpdQuestions);
+
+            // Render Quiz
+            renderQuiz(topic.quizzes);
+
+            updateUI();
+        }
+
+        function saveStudentName(e) {
+            e.preventDefault();
+            const val = document.getElementById('input-student-name').value.trim();
+            if (val) {
+                appData.studentName = val;
+                saveState();
+                document.getElementById('student-name-modal').classList.add('hidden');
+                confetti({ particleCount: 50, spread: 60 });
+            }
+        }
+
+        // Stepper Navigation
+        function switchStep(stepNum) {
+            currentStep = stepNum;
+
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`step-${stepNum}`);
+            if (target) target.classList.remove('hidden');
+
+            for (let i = 1; i <= 7; i++) {
+                const btn = document.getElementById(`step-btn-${i}`);
+                if (!btn) continue;
+                if (i === stepNum) {
+                    btn.className = "step-nav-btn flex-1 min-w-[110px] btn-cartoon bg-brand-yellow px-3 py-2.5 rounded-2xl flex flex-col items-center gap-1 shadow-cartoon-sm";
+                    btn.querySelector('span:first-child').className = "text-xs font-black uppercase text-slate-800";
+                } else if (i < stepNum) {
+                    btn.className = "step-nav-btn flex-1 min-w-[110px] btn-cartoon bg-emerald-100 border-emerald-400 px-3 py-2.5 rounded-2xl flex flex-col items-center gap-1 shadow-cartoon-sm";
+                    btn.querySelector('span:first-child').className = "text-xs font-black uppercase text-emerald-700";
+                } else {
+                    btn.className = "step-nav-btn flex-1 min-w-[110px] btn-cartoon bg-white px-3 py-2.5 rounded-2xl flex flex-col items-center gap-1 shadow-cartoon-sm";
+                    btn.querySelector('span:first-child').className = "text-xs font-black uppercase text-slate-400";
+                }
+            }
+
+            const percent = Math.round((stepNum / 7) * 100);
+            document.getElementById('learning-progress-bar').style.width = `${percent}%`;
+            document.getElementById('step-indicator-text').innerText = `Tahap ${stepNum} dari 7`;
+
+            document.getElementById('btn-prev-step').disabled = (stepNum === 1);
+            if (stepNum === 1) {
+                document.getElementById('btn-prev-step').classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                document.getElementById('btn-prev-step').classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            if (stepNum === 7) {
+                document.getElementById('btn-next-step').innerHTML = `Selesai 🏆`;
+                confetti({ particleCount: 70, spread: 70, origin: { y: 0.6 } });
+            } else {
+                document.getElementById('btn-next-step').innerHTML = `Selanjutnya <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+                lucide.createIcons();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep() {
+            if (currentStep < 7) switchStep(currentStep + 1);
+        }
+
+        function prevStep() {
+            if (currentStep > 1) switchStep(currentStep - 1);
+        }
+
+        function updateUI() {
+            document.getElementById('nav-teacher-tag').innerText = `Guru: ${appData.teacherName}`;
+            document.getElementById('teacher-names-card').innerText = appData.teacherName;
+            document.getElementById('cert-teacher-names').innerText = appData.teacherName;
+
+            if (appData.studentName) {
+                document.getElementById('student-badge').classList.remove('hidden');
+                document.getElementById('student-badge').classList.add('flex');
+                document.getElementById('student-name-display').innerText = appData.studentName;
+                document.getElementById('cert-student-name').innerText = appData.studentName;
+            }
+
+            const score = appData.scores[currentTopicId] || 0;
+            document.getElementById('final-score-display').innerText = score;
+            document.getElementById('cert-score-value').innerText = score;
+            
+            const predBadge = document.getElementById('score-predicate-badge');
+            if (appData.scores[currentTopicId] !== undefined) {
+                if (score >= 80) {
+                    predBadge.className = "inline-block bg-brand-green text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full border border-black";
+                    predBadge.innerText = "Sangat Baik (Tuntas)";
+                } else if (score >= 60) {
+                    predBadge.className = "inline-block bg-brand-yellow text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full border border-black";
+                    predBadge.innerText = "Cukup (Tuntas)";
+                } else {
+                    predBadge.className = "inline-block bg-brand-red text-white text-xs font-extrabold px-3 py-1 rounded-full border border-black";
+                    predBadge.innerText = "Perlu Remedial";
+                }
+            }
+
+            const lkpdBadge = document.getElementById('status-lkpd-badge');
+            if (appData.lkpdData[currentTopicId]) {
+                lkpdBadge.className = "text-emerald-600 font-extrabold";
+                lkpdBadge.innerText = "✓ Sudah Disimpan";
+            } else {
+                lkpdBadge.className = "text-rose-600 font-extrabold";
+                lkpdBadge.innerText = "❌ Belum diisi";
+            }
+
+            const reflBadge = document.getElementById('status-reflection-badge');
+            if (appData.reflections[currentTopicId]) {
+                reflBadge.className = "text-emerald-600 font-extrabold";
+                reflBadge.innerText = "✓ Sudah Mengisi";
+            } else {
+                reflBadge.className = "text-rose-600 font-extrabold";
+                reflBadge.innerText = "❌ Belum diisi";
+            }
+
+            const now = new Date();
+            document.getElementById('cert-date').innerText = `${now.getDate()} November ${now.getFullYear()}`;
+        }
+
+        function checkExplorationAnswer(isCorrect) {
+            const topic = TOPICS_DATA[currentTopicId];
+            const fb = document.getElementById('expl-feedback');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.className = "mt-4 p-4 rounded-xl border-2 border-black font-bold text-sm bg-emerald-100 text-emerald-900";
+                fb.innerHTML = topic.explFeedbackTrue;
+                confetti({ particleCount: 30, spread: 50 });
+            } else {
+                fb.className = "mt-4 p-4 rounded-xl border-2 border-black font-bold text-sm bg-rose-100 text-rose-900";
+                fb.innerHTML = topic.explFeedbackFalse;
+            }
+        }
+
+        function renderMateri(materials) {
+            const container = document.getElementById('materi-dynamic-content');
+            container.innerHTML = materials.map(item => `
+                <div class="card-cartoon ${item.color} p-5 rounded-2xl border-3">
+                    <div class="flex items-start gap-4">
+                        <span class="text-4xl p-2 bg-white rounded-2xl border-2 border-black shadow-cartoon-sm">${item.icon}</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 font-fredoka">${item.title}</h3>
+                            <p class="text-sm text-slate-700 mt-1 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function speakCurrentMaterial() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const topic = TOPICS_DATA[currentTopicId];
+                const text = `Topik ${topic.title}. ${topic.materials.map(m=>m.title + '. ' + m.desc).join(' ')}`;
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                utterance.rate = 0.95;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Fitur suara tidak didukung browser ini.");
+            }
+        }
+
+        function renderVideoQuiz(topic) {
+            const container = document.getElementById('video-quiz-box');
+            container.innerHTML = topic.videoOptions.map((opt, i) => `
+                <button onclick="answerVideoQuiz(${opt.correct})" class="w-full btn-cartoon bg-white hover:bg-slate-100 p-2.5 rounded-xl text-left text-xs font-bold text-slate-800">
+                    ${opt.text}
+                </button>
+            `).join('');
+        }
+
+        function answerVideoQuiz(isCorrect) {
+            const fb = document.getElementById('video-quiz-feedback');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.className = "mt-4 p-3 rounded-xl border-2 border-black text-xs font-bold bg-emerald-100 text-emerald-900";
+                fb.innerHTML = "✅ Benar! Pemahaman videomu sangat baik!";
+                confetti({ particleCount: 20 });
+            } else {
+                fb.className = "mt-4 p-3 rounded-xl border-2 border-black text-xs font-bold bg-rose-100 text-rose-900";
+                fb.innerHTML = "❌ Belum tepat. Yuk tonton video lebih cermat!";
+            }
+        }
+
+        // DYNAMIC VIRTUAL LAB RENDERER
+        function renderDynamicLab(topicId) {
+            const lab = document.getElementById('lab-container-dynamic');
+            
+            if (topicId === "2") {
+                // Fotosintesis Lab
+                lab.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase text-brand-yellow">Simulasi Lab Fotosintesis Tumbuhan</span>
+                        <div class="flex justify-center items-center gap-6 py-4">
+                            <div id="sun-status" class="text-4xl opacity-30">☀️</div>
+                            <div id="water-status" class="text-4xl opacity-30">💧</div>
+                            <div id="co2-status" class="text-4xl opacity-30">💨</div>
+                            <span class="text-2xl">➡️</span>
+                            <div id="photosynthesis-result" class="text-4xl animate-bounce">🌱</div>
+                        </div>
+                        <div id="lab-photo-text" class="text-sm font-bold text-brand-green">Aktifkan Bahan-Bahan Fotosintesis:</div>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="togglePhotoElement('sun')" class="btn-cartoon bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 py-2 rounded-xl text-xs font-bold">☀️ Cahaya Matahari</button>
+                            <button onclick="togglePhotoElement('water')" class="btn-cartoon bg-blue-400 hover:bg-blue-300 text-slate-900 px-4 py-2 rounded-xl text-xs font-bold">💧 Air (H2O)</button>
+                            <button onclick="togglePhotoElement('co2')" class="btn-cartoon bg-slate-400 hover:bg-slate-300 text-slate-900 px-4 py-2 rounded-xl text-xs font-bold">💨 Gas CO2</button>
+                        </div>
+                    </div>
+                `;
+            } else if (topicId === "3" || topicId === "4" || topicId === "5") {
+                // Gaya Lab
+                lab.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase text-brand-yellow">Simulasi Gaya & Gesekan Benda</span>
+                        <div id="box-stage" class="h-24 bg-slate-800 rounded-2xl border-2 border-slate-700 flex items-center justify-start px-6 relative overflow-hidden">
+                            <div id="moving-box" class="text-5xl transition-all duration-700 relative left-0">📦</div>
+                            <span id="surface-label" class="absolute bottom-2 right-4 text-[10px] text-slate-400 font-mono">Permukaan: Licin</span>
+                        </div>
+                        <div id="gaya-result-text" class="text-sm font-bold text-brand-yellow">Tekan Tombol Untuk Beri Gaya:</div>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="applyGaya('dorong')" class="btn-cartoon bg-brand-green text-slate-900 px-4 py-2 rounded-xl text-xs font-bold">💪 Gaya Dorong</button>
+                            <button onclick="applyGaya('rem')" class="btn-cartoon bg-brand-red text-white px-4 py-2 rounded-xl text-xs font-bold">🛑 Gaya Gesek / Rem</button>
+                            <button onclick="applyGaya('magnet')" class="btn-cartoon bg-purple-400 text-slate-900 px-4 py-2 rounded-xl text-xs font-bold">🧲 Tarikan Magnet</button>
+                        </div>
+                    </div>
+                `;
+            } else if (topicId === "7" || topicId === "8") {
+                // Greenhouse & Carbon Lab
+                lab.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase text-brand-yellow">Simulasi Suhu Atmosfer & Gas Karbon</span>
+                        <div class="flex justify-center items-center gap-4">
+                            <div id="earth-sim" class="text-6xl">🌍</div>
+                            <div class="text-left">
+                                <span class="text-xs text-slate-400">Suhu Bumi:</span>
+                                <div id="temp-display" class="text-3xl font-black text-emerald-400">25°C</div>
+                            </div>
+                        </div>
+                        <div id="carbon-effect-text" class="text-xs font-bold text-slate-300">Udara Sehat Bersih!</div>
+                        <div class="flex justify-center gap-3">
+                            <button onclick="addPollution()" class="btn-cartoon bg-rose-500 text-white px-4 py-2 rounded-xl text-xs font-bold">🚗 Tambah Asap Karbon</button>
+                            <button onclick="plantTrees()" class="btn-cartoon bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-bold">🌳 Tanam Pohon</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Default Energy Lab
+                lab.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center text-center">
+                        <div class="space-y-3 bg-slate-800 p-4 rounded-2xl border-2 border-slate-700">
+                            <span class="text-xs font-bold uppercase text-brand-yellow">Sumber Energi</span>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <button onclick="triggerEnergy('🔋 Baterai', '💡 Lampu', 'Energi Kimia ➡️ Cahaya')" class="btn-cartoon bg-slate-700 p-2 rounded-xl font-bold">🔋 Baterai</button>
+                                <button onclick="triggerEnergy('🔌 Listrik', '🌀 Kipas', 'Energi Listrik ➡️ Gerak')" class="btn-cartoon bg-slate-700 p-2 rounded-xl font-bold">🔌 Listrik</button>
+                            </div>
+                        </div>
+                        <div class="py-4">
+                            <div id="energy-icon" class="text-5xl mb-2 animate-bounce">⚡</div>
+                            <div id="energy-text" class="text-sm font-bold text-brand-yellow">Pilih Simulasi</div>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-2xl border-2 border-slate-700 text-xs">
+                            <span class="text-xs font-bold uppercase text-brand-green">Hasil Perubahan</span>
+                            <div id="energy-formula" class="text-xs text-slate-300 mt-2 font-mono">Siap Beraksi</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Interactive Lab Actions
+        let photoState = { sun: false, water: false, co2: false };
+        function togglePhotoElement(elem) {
+            photoState[elem] = !photoState[elem];
+            document.getElementById(`${elem}-status`).style.opacity = photoState[elem] ? "1" : "0.3";
+
+            const txt = document.getElementById('lab-photo-text');
+            const res = document.getElementById('photosynthesis-result');
+
+            if (photoState.sun && photoState.water && photoState.co2) {
+                res.innerText = "🍎✨ + 💨 (O2)";
+                txt.innerText = "🎉 FOTOSINTESIS BERHASIL! Dihasilkan Glukosa (Makanan) & Oksigen Segar!";
+                confetti({ particleCount: 30 });
+            } else {
+                res.innerText = "🌱";
+                txt.innerText = "Lengkapi 3 Bahan Utama (Matahari, Air, CO2)!";
+            }
+        }
+
+        function applyGaya(type) {
+            const box = document.getElementById('moving-box');
+            const txt = document.getElementById('gaya-result-text');
+            if (type === 'dorong') {
+                box.style.left = "70%";
+                txt.innerText = "💨 Box Bergerak Maju Karena Gaya Dorong!";
+            } else if (type === 'rem') {
+                box.style.left = "30%";
+                txt.innerText = "🛑 Gaya Gesek Melambatkan & Menghentikan Box!";
+            } else {
+                box.style.left = "50%";
+                txt.innerText = "🧲 Magnet Menarik Box Ke Tengah!";
+            }
+        }
+
+        let currentTemp = 25;
+        function addPollution() {
+            currentTemp += 3;
+            document.getElementById('temp-display').innerText = `${currentTemp}°C`;
+            const txt = document.getElementById('carbon-effect-text');
+            if (currentTemp > 30) {
+                document.getElementById('temp-display').className = "text-3xl font-black text-rose-500 animate-pulse";
+                txt.innerText = "🔥 Pemanasan Global! Suhu Panas Mengancam Bumi!";
+            }
+        }
+
+        function plantTrees() {
+            currentTemp = Math.max(25, currentTemp - 2);
+            document.getElementById('temp-display').innerText = `${currentTemp}°C`;
+            if (currentTemp <= 30) {
+                document.getElementById('temp-display').className = "text-3xl font-black text-emerald-400";
+                document.getElementById('carbon-effect-text').innerText = "🌳 Pohon Menyerap CO2! Udara Sehat Kembali.";
+            }
+        }
+
+        function triggerEnergy(src, tgt, formula) {
+            document.getElementById('energy-text').innerText = `${src} ➡️ ${tgt}`;
+            document.getElementById('energy-formula').innerText = formula;
+            confetti({ particleCount: 15 });
+        }
+
+        function renderLKPD(questions) {
+            const container = document.getElementById('lkpd-questions-dynamic');
+            container.innerHTML = questions.map(q => `
+                <div class="mb-3">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">${q.label}</label>
+                    <input type="text" id="lkpd-${q.id}" required placeholder="Ketik jawabanmu di sini..." class="w-full p-3 rounded-xl border-2 border-black text-sm">
+                </div>
+            `).join('');
+        }
+
+        function saveLKPD(e) {
+            e.preventDefault();
+            appData.lkpdData[currentTopicId] = true;
+            saveState();
+
+            const status = document.getElementById('lkpd-save-status');
+            status.classList.remove('hidden');
+            setTimeout(() => status.classList.add('hidden'), 3000);
+        }
+
+        function renderQuiz(quizzes) {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizzes.map((q, idx) => `
+                <div class="bg-yellow-50/60 rounded-3xl border-3 border-black p-5 md:p-6 shadow-cartoon-sm">
+                    <span class="bg-brand-blue text-white text-xs font-black px-3 py-1 rounded-full uppercase border border-black">Soal Nomor ${idx+1}</span>
+                    <h3 class="text-base md:text-lg font-bold text-slate-900 mt-2 mb-4 font-fredoka">${q.question}</h3>
+
+                    <div class="space-y-2">
+                        ${q.options.map((opt, optIdx) => `
+                            <label class="flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-black cursor-pointer hover:bg-slate-100 transition-colors">
+                                <input type="radio" name="quiz_q_${q.id}" value="${optIdx}" class="w-4 h-4 text-brand-blue">
+                                <span class="text-xs md:text-sm font-bold text-slate-800">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+
+                    <div id="quiz-explain-${q.id}" class="hidden mt-4 p-4 rounded-2xl border-2 border-black text-xs font-bold bg-white"></div>
+                </div>
+            `).join('');
+        }
+
+        function evaluateQuiz() {
+            const topic = TOPICS_DATA[currentTopicId];
+            let scoreCount = 0;
+
+            topic.quizzes.forEach(q => {
+                const selected = document.querySelector(`input[name="quiz_q_${q.id}"]:checked`);
+                const expBox = document.getElementById(`quiz-explain-${q.id}`);
+                expBox.classList.remove('hidden');
+
+                if (selected && parseInt(selected.value) === q.correct) {
+                    scoreCount += 20;
+                    expBox.className = "mt-4 p-4 rounded-2xl border-2 border-black text-xs font-bold bg-emerald-100 text-emerald-900";
+                    expBox.innerHTML = `✅ <b>Jawaban Kamu Benar!</b><br>${q.exp}`;
+                } else {
+                    expBox.className = "mt-4 p-4 rounded-2xl border-2 border-black text-xs font-bold bg-rose-100 text-rose-900";
+                    expBox.innerHTML = `❌ <b>Jawaban Belum Tepat.</b><br>${q.exp}`;
+                }
+            });
+
+            appData.scores[currentTopicId] = scoreCount;
+            saveState();
+
+            showToast("🎯 Kuis Selesai!", `Skor kamu untuk Topik ${currentTopicId} adalah ${scoreCount}/100. Hebat!`);
+            switchStep(7);
+        }
+
+        function selectMood(mood) {
+            selectedMood = mood;
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('ring-4', 'ring-brand-purple'));
+            event.currentTarget.classList.add('ring-4', 'ring-brand-purple');
+        }
+
+        function saveReflection(e) {
+            e.preventDefault();
+            appData.reflections[currentTopicId] = {
+                mood: selectedMood || "😁 Sangat Senang",
+                fav: document.getElementById('reflection-favorite').value,
+                learn: document.getElementById('reflection-learned').value
+            };
+            saveState();
+
+            const st = document.getElementById('reflection-status');
+            st.classList.remove('hidden');
+            setTimeout(() => st.classList.add('hidden'), 3000);
+        }
+
+        function toggleTeacherModal() {
+            document.getElementById('teacher-modal').classList.toggle('hidden');
+        }
+
+        function saveTeacherSettings(e) {
+            e.preventDefault();
+            appData.teacherName = document.getElementById('edit-teacher-name').value;
+            appData.subject = document.getElementById('edit-subject').value;
+            appData.videoUrl = document.getElementById('edit-video-url').value;
+
+            document.getElementById('video-frame').src = appData.videoUrl;
+
+            saveState();
+            toggleTeacherModal();
+            showToast("✅ Pengaturan Disimpan", "Identitas pembelajaran dan tautan video berhasil diperbarui!");
+        }
+
+        function resetAllData() {
+            localStorage.removeItem(STORAGE_KEY);
+            showToast("🔄 Data Direset", "Seluruh progres siswa telah dibersihkan. Memuat ulang halaman...");
+            setTimeout(() => location.reload(), 1200);
+        }
+
+        // Helper untuk menghasilkan link HTTPS yang valid & bersih
+        function getHttpsShareUrl() {
+            const currentHref = window.location.href;
+            // Jika dijalankan di preview lokal / blob / srcdoc, gunakan domain HTTPS resmi Ruang Belajar Duo ER
+            if (currentHref.startsWith('blob:') || currentHref.startsWith('about:') || currentHref.startsWith('file:')) {
+                return `https://ruangbelajarduoer.edu.id/ipas-kelas4?topik=${currentTopicId}`;
+            }
+            try {
+                const urlObj = new URL(currentHref);
+                urlObj.protocol = 'https:';
+                urlObj.searchParams.set('topik', currentTopicId);
+                return urlObj.toString();
+            } catch (e) {
+                return `https://ruangbelajarduoer.edu.id/ipas-kelas4?topik=${currentTopicId}`;
+            }
+        }
+
+        function shareWebsiteLink() {
+            const httpsUrl = getHttpsShareUrl();
+
+            // Gunakan textarea sementara + document.execCommand('copy') agar aman di dalam iframe/Canvas
+            const tempInput = document.createElement('textarea');
+            tempInput.value = httpsUrl;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.warn('Gagal menyalin otomatis:', err);
+            }
+            document.body.removeChild(tempInput);
+
+            showToast(
+                "🔗 Link HTTPS Berhasil Disalin!",
+                `Bagikan ke siswa: ${httpsUrl}`
+            );
+        }
+
+        let toastTimer = null;
+        function showToast(title, message) {
+            const toast = document.getElementById('custom-toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('hidden');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                hideToast();
+            }, 5000);
+        }
+
+        function hideToast() {
+            document.getElementById('custom-toast').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
